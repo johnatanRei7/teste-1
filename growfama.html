@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growfama - Seguidores para suas redes sociais</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #ff7b00, #ffae00);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: rgba(0, 0, 0, 0.25);
+      animation: fadeInDown 1.5s ease;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+      animation: zoomIn 1.5s ease;
+    }
+
+    header p { font-size: 1.3rem; margin-top: 15px; animation: fadeInUp 1.8s ease; }
+
+    .hero {
+      background: url('https://cdn.pixabay.com/photo/2017/06/29/09/12/social-media-2457842_1280.jpg') center/cover no-repeat;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      animation: fadeInUp 2s ease;
+    }
+
+    .hero-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: zoomIn 1.5s ease infinite alternate;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      background: #fff;
+      color: #ff7b00;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 15px 40px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+      animation: pulse 1.8s infinite;
+    }
+
+    .cta-btn:hover { background: #ffae00; color: #fff; transform: scale(1.08); }
+
+    /* Contador */
+    .timer-section {
+      background: #fff;
+      color: #333;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .timer-section h2 {
+      color: #ff7b00;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .timer {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ff7b00;
+    }
+
+    .plans {
+      text-align: center;
+      padding: 60px 20px;
+      background: #fff;
+      color: #333;
+    }
+
+    .plans h2 {
+      color: #ff7b00;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .plan-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .plan {
+      background: #fff5e6;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      width: 300px;
+      transition: 0.3s;
+    }
+
+    .plan:hover { transform: scale(1.05); }
+
+    .plan h3 { color: #ff7b00; margin-bottom: 10px; font-size: 1.5rem; }
+    .plan p { color: #444; margin-bottom: 15px; font-size: 1rem; }
+    .price { font-size: 2rem; font-weight: 800; margin-bottom: 15px; color: #ff7b00; }
+
+    .plan button {
+      background: #ff7b00;
+      color: #fff;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .plan button:hover { background: #ffae00; transform: scale(1.05); }
+
+    .lead-capture {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .lead-capture h2 { font-size: 2.2rem; margin-bottom: 20px; }
+    .lead-capture p { margin-bottom: 25px; font-size: 1.1rem; }
+
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .form-container input {
+      width: 80%;
+      max-width: 400px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .form-container button {
+      background: #fff;
+      color: #ff7b00;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      animation: pulse 1.8s infinite;
+      transition: 0.3s;
+    }
+
+    .form-container button:hover { background: #ffae00; color: #fff; }
+
+    .whatsapp-float {
+      position: fixed;
+      width: 70px;
+      height: 70px;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 35px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+      z-index: 100;
+      animation: bounce 2s infinite;
+    }
+
+    .whatsapp-float i { margin-top: 17px; }
+
+    @keyframes fadeInDown { from {opacity: 0; transform: translateY(-30px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes zoomIn { from {transform: scale(0.95);} to {transform: scale(1.05);} }
+    @keyframes pulse { 0% {transform: scale(1);} 50% {transform: scale(1.1);} 100% {transform: scale(1);} }
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+    footer {
+      background: rgba(0, 0, 0, 0.3);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Growfama</h1>
+    <p>Impulsione suas redes sociais com seguidores reais e resultados rápidos 🚀</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Seguidores para suas redes sociais!</h2>
+      <p>Aumente sua visibilidade no Instagram, TikTok e outras plataformas com nossos pacotes de qualidade mundial. Resultados rápidos e suporte dedicado.</p>
+      <a href="https://wa.me/5511965823898" target="_blank">
+        <button class="cta-btn">💬 Quero meus seguidores agora!</button>
+      </a>
+    </div>
+  </section>
+
+  <section class="timer-section">
+    <h2>⚡ Promoção especial válida por tempo limitado! ⏰</h2>
+    <div class="timer" id="countdown">Carregando...</div>
+  </section>
+
+  <section class="plans">
+    <h2>Nossos Planos</h2>
+    <div class="plan-container">
+      <div class="plan">
+        <h3>Plano Iniciante</h3>
+        <p>500 Seguidores reais e estáveis.</p>
+        <p class="price">R$ 29,90</p>
+        <button onclick="window.open('https://wa.me/5511965823898?text=Olá! Quero o Plano Iniciante da Growfama.')">Comprar Agora</button>
+      </div>
+
+      <div class="plan">
+        <h3>Plano Popular</h3>
+        <p>2.000 Seguidores + suporte exclusivo.</p>
+        <p class="price">R$ 79,90</p>
+        <button onclick="window.open('https://wa.me/5511965823898?text=Olá! Quero o Plano Popular da Growfama.')">Comprar Agora</button>
+      </div>
+
+      <div class="plan">
+        <h3>Plano Profissional</h3>
+        <p>5.000 Seguidores + bônus de curtidas.</p>
+        <p class="price">R$ 149,90</p>
+        <button onclick="window.open('https://wa.me/5511965823898?text=Olá! Quero o Plano Profissional da Growfama.')">Comprar Agora</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="lead-capture">
+    <h2>Quer crescer nas redes sociais?</h2>
+    <p>Preencha abaixo e fale com um consultor agora!</p>
+    <div class="form-container">
+      <input type="text" id="name" placeholder="Seu nome" required>
+      <input type="email" id="email" placeholder="Seu e-mail" required>
+      <button onclick="enviarWhatsApp()">Falar com Consultor 💬</button>
+    </div>
+  </section>
+
+  <a href="https://wa.me/5511965823898" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>© 2025 Growfama - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function enviarWhatsApp() {
+      const nome = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = `Olá! Me chamo ${nome} (${email}) e acabei de visitar o site da Growfama. Quero saber mais sobre os pacotes de seguidores!`;
+      window.open(`https://wa.me/5511965823898?text=${encodeURIComponent(msg)}`);
+    }
+
+    // Contador regressivo 24h
+    function iniciarContador() {
+      const agora = new Date().getTime();
+      const limite = agora + 24 * 60 * 60 * 1000; 
+
+      function atualizarContador() {
+        const agora = new Date().getTime();
+        const distancia = limite - agora;
+
+        if (distancia < 0) {
+          document.getElementById('countdown').innerHTML = "Oferta encerrada! Entre em contato para saber novas promoções.";
+          return;
+        }
+
+        const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+        document.getElementById('countdown').innerHTML = `${horas}h ${minutos}m ${segundos}s`;
+      }
+
+      atualizarContador();
+      setInterval(atualizarContador, 1000);
+    }
+
+    iniciarContador();
+  </script>
+</body>
+</html>
